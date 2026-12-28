@@ -1,0 +1,578 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>St. Mary's Senior secondary school
+</title>
+<link rel="icon" type="favicon-48x48.png" href="favicon-48x48.png">
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f1f4f9;
+  color:#263238;
+}
+header{
+  background:#123b65;
+  color:white;
+  padding:18px;
+  text-align:center;
+}
+header h2{margin:0 0 60px}
+header p{margin:0}
+.login{
+  width:320px;
+  margin:70px auto;
+  background:white;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 5px 25px #aaa;
+  text-align:center;
+}
+input,select,textarea{
+  width:100%;
+  padding:11px;
+  margin:8px 0;
+  border:1px solid #ccc;
+  border-radius:5px;
+}
+button{
+  padding:11px 15px;
+  border:0;
+  border-radius:5px;
+  background:#1565c0;
+  color:white;
+  cursor:pointer;
+}
+button:hover{background:#0d47a1}
+.layout{display:none}
+.sidebar{
+  width:240px;
+  background:#123b65;
+  color:white;
+  height:calc(100vh - 85px);
+  position:fixed;
+  overflow-y:auto;
+  padding:15px;
+}
+.sidebar button{
+  display:block;
+  width:100%;
+  margin:5px 0;
+  text-align:left;
+  background:transparent;
+}
+.sidebar button:hover{background:#285b8d}
+.main{
+  margin-left:240px;
+  padding:22px;
+}
+.card{
+  background:white;
+  padding:20px;
+  border-radius:9px;
+  box-shadow:0 2px 8px #ddd;
+  margin-bottom:15px;
+}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:15px;
+}
+.stat{
+  background:white;
+  padding:20px;
+  border-radius:9px;
+  border-left:5px solid #1565c0;
+}
+.stat h2{color:#1565c0}
+.page{display:none}
+.page.active{display:block}
+table{
+  width:100%;
+  border-collapse:collapse;
+  background:white;
+}
+th,td{
+  border:1px solid #ddd;
+  padding:10px;
+  text-align:left;
+}
+th{background:#e5edf7}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:700px){
+  .sidebar{
+    position:relative;
+    width:100%;
+    height:auto;
+  }
+  .main{margin-left:0;padding:12px}
+  .sidebar button{display:inline-block;width:auto}
+  .login{width:90%}
+}
+@media print{
+  header,.sidebar,.no-print{display:none!important}
+  .main{margin:0;padding:0}
+  .page{display:none!important}
+  .page.printing{display:block!important}
+}
+img {
+  float: left;
+  border: 1px dotted black;
+  margin: 0px 0px 15px 20px;
+  width:120px;
+  height:120px;  
+}
+body{
+background-image: url('saint mary's logo-Photoroom.png');
+}
+</style>
+</head>
+
+<body>
+
+<header class="school-header">
+      <img class="school-logo" id="schoolLogo" src="school-logo.png" alt="School logo">
+      <div class="school-info">
+        <h1 contenteditable="true">ST. MARY’S SENIOR SECONDARY SCHOOL</h1>
+        <div class="address" contenteditable="true">NH-31 INFRONT OF GANGA DAIRY, RAMZANPUR BEGUSARAI 851129 (BIHAR)</div>
+        <div class="contact" contenteditable="true">Mob:- +917631535501</div>
+        <div class="contact"><a href="https://www.stmarysbegusarai.in" contenteditable="true">www.stmarysbegusarai.in</a>, Email: <span contenteditable="true">smsssramjanpur.beg@gmail.com</span></div>
+      </div>
+    </header>
+
+<!-- LOGIN PAGE -->
+<div class="login" id="loginPage">
+<h2>🔐 School Login</h2>
+
+<input type="text" id="username" placeholder="Username">
+<input type="password" id="password" placeholder="Password">
+
+<button onclick="login()" style="width:100%">LOGIN</button>
+<p id="loginMsg" style="color:red"></p>
+</div>
+
+<!-- MAIN SYSTEM -->
+<div class="layout" id="system">
+
+<div class="sidebar">
+<h3>📚 SCHOOL MENU</h3>
+
+<button onclick="showPage('dashboard')">🏠 Dashboard</button>
+<button onclick="showPage('students')">👨‍🎓 Students</button>
+<button onclick="showPage('teachers')">👨‍🏫 Teachers</button>
+<button onclick="showPage('attendance')">📅 Attendance</button>
+<button onclick="showPage('fees')">💰 Fees Management</button>
+<button onclick="showPage('exams')">📝 Examination</button>
+<button onclick="showPage('admit')">🎫 Admit Card</button>
+<button onclick="showPage('certificate')">📜 Certificates</button>
+<button onclick="showPage('timetable')">🕒 Timetable</button>
+<button onclick="showPage('notice')">📢 Notice Board</button>
+<button onclick="showPage('whatsapp')">📱 WhatsApp</button>
+<button onclick="showPage('reports')">📊 Reports</button>
+<button onclick="logout()">🚪 Logout</button>
+</div>
+
+<div class="main">
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="page active">
+<h2>School Dashboard</h2>
+
+<div class="stats">
+<div class="stat"><h2 id="studentCount">0</h2>Total Students</div>
+<div class="stat"><h2 id="teacherCount">0</h2>Total Teachers</div>
+<div class="stat"><h2>0</h2>Total Classes</div>
+<div class="stat"><h2>₹0</h2>Fees Collection</div>
+</div>
+
+<div class="card">
+<h3>Welcome to School Management System</h3>
+<p>Manage school activities from one dashboard.</p>
+</div>
+</section>
+
+<!-- STUDENTS -->
+<section id="students" class="page">
+<h2>Student Management</h2>
+<div class="card">
+<h3>Add New Student</h3>
+<input id="sname" placeholder="Student Name">
+<input id="father" placeholder="Father Name">
+<input id="sclass" placeholder="Class">
+<input id="roll" placeholder="Roll Number">
+<input id="mobile" placeholder="Mobile Number">
+<button onclick="addStudent()">Save Student</button>
+</div>
+
+<div class="card">
+<h3>Student Records</h3>
+<table>
+<thead><tr><th>Name</th><th>Father</th><th>Class</th><th>Roll</th></tr></thead>
+<tbody id="studentList"></tbody>
+</table>
+</div>
+</section>
+
+<!-- TEACHERS -->
+<section id="teachers" class="page">
+<h2>Teacher Management</h2>
+<div class="card">
+<input id="tname" placeholder="Teacher Name">
+<input id="tsubject" placeholder="Subject">
+<input id="tphone" placeholder="Mobile Number">
+<button onclick="addTeacher()">Add Teacher</button>
+</div>
+<div class="card">
+<table>
+<thead><tr><th>Name</th><th>Subject</th><th>Mobile</th></tr></thead>
+<tbody id="teacherList"></tbody>
+</table>
+</div>
+</section>
+
+<!-- ATTENDANCE -->
+<section id="attendance" class="page">
+<h2>Attendance Management</h2>
+<div class="card">
+<input id="attname" placeholder="Student Name">
+<select id="attstatus">
+<option>Present</option>
+<option>Absent</option>
+</select>
+<button onclick="addAttendance()">Save Attendance</button>
+</div>
+<div class="card">
+<table>
+<thead><tr><th>Name</th><th>Status</th></tr></thead>
+<tbody id="attendanceList"></tbody>
+</table>
+</div>
+</section>
+
+<!-- FEES -->
+<section id="fees" class="page">
+<h2>Fees Management</h2>
+<div class="card">
+<input id="feename" placeholder="Student Name">
+<input id="feeamount" type="number" placeholder="Fee Amount">
+<select id="feetype">
+<option>Admission Fee</option>
+<option>Monthly Fee</option>
+<option>Exam Fee</option>
+<option>Other Fee</option>
+</select>
+<button onclick="addFee()">Save Payment</button>
+</div>
+<div class="card">
+<table>
+<thead><tr><th>Student</th><th>Amount</th><th>Type</th></tr></thead>
+<tbody id="feeList"></tbody>
+</table>
+</div>
+</section>
+
+<!-- EXAMS -->
+<section id="exams" class="page">
+<h2>Examination & Result</h2>
+<div class="card">
+<input id="examname" placeholder="Student Name">
+<input id="examclass" placeholder="Class">
+<input id="exammarks" type="number" placeholder="Marks">
+<input id="totalmarks" type="number" placeholder="Total Marks">
+<button onclick="addResult()">Save Result</button>
+</div>
+<div class="card">
+<table>
+<thead><tr><th>Name</th><th>Class</th><th>Marks</th><th>Total</th></tr></thead>
+<tbody id="resultList"></tbody>
+</table>
+</div>
+</section>
+
+<!-- ADMIT CARD -->
+<section id="admit" class="page">
+<h2>Admit Card Generation</h2>
+<div class="card">
+<input id="adname" placeholder="Student Name">
+<input id="adfather" placeholder="Father Name">
+<input id="adclass" placeholder="Class">
+<input id="adroll" placeholder="Roll Number">
+<input id="adexam" placeholder="Examination Name">
+<input id="addate" type="date">
+<button onclick="generateAdmit()">Generate Admit Card</button>
+</div>
+<div id="admitOutput" class="card"></div>
+<button onclick="printSection('admitOutput')" class="no-print">Print Admit Card</button>
+</section>
+
+<!-- CERTIFICATE -->
+<section id="certificate" class="page">
+<h2>Certificate Generation</h2>
+<div class="card">
+<input id="cname" placeholder="Student Name">
+<input id="cfather" placeholder="Father Name">
+<input id="cclass" placeholder="Class">
+<select id="ctype">
+<option>Bonafide Certificate</option>
+<option>Character Certificate</option>
+<option>Transfer Certificate</option>
+<option>Study Certificate</option>
+</select>
+<button onclick="generateCertificate()">Generate Certificate</button>
+</div>
+<div id="certificateOutput" class="card"></div>
+<button onclick="printSection('certificateOutput')" class="no-print">Print Certificate</button>
+</section>
+
+<!-- TIMETABLE -->
+<section id="timetable" class="page">
+<h2>Class Timetable</h2>
+<div class="card">
+<input id="day" placeholder="Day">
+<input id="period" placeholder="Period">
+<input id="subject" placeholder="Subject">
+<input id="time" placeholder="Time">
+<button onclick="addTimetable()">Add Timetable</button>
+</div>
+<div class="card">
+<table>
+<thead><tr><th>Day</th><th>Period</th><th>Subject</th><th>Time</th></tr></thead>
+<tbody id="timetableList"></tbody>
+</table>
+</div>
+</section>
+
+<!-- NOTICE -->
+<section id="notice" class="page">
+<h2>Notice Board</h2>
+<div class="card">
+<textarea id="noticeText" placeholder="Write School Notice"></textarea>
+<button onclick="addNotice()">Publish Notice</button>
+<div id="noticeList"></div>
+</div>
+</section>
+
+<!-- WHATSAPP -->
+<section id="whatsapp" class="page">
+<h2>WhatsApp Messaging</h2>
+<div class="card">
+<input id="waNumber" placeholder="Mobile Number with country code">
+<textarea id="waMessage" placeholder="Write WhatsApp Message"></textarea>
+<button onclick="sendWhatsApp()">Open WhatsApp</button>
+<p>WhatsApp will open with the prepared message. Sending requires user confirmation.</p>
+</div>
+</section>
+
+<!-- REPORTS -->
+<section id="reports" class="page">
+<h2>School Reports</h2>
+<div class="card">
+<p>Total Students: <span id="reportStudents">0</span></p>
+<p>Total Teachers: <span id="reportTeachers">0</span></p>
+<button onclick="window.print()">Print Report</button>
+</div>
+</section>
+
+</div>
+
+<script>
+
+// DEMO LOGIN DETAILS
+const users = [
+ {username:"admin",password:"123456"},
+ {username:"suzit",password:"620405"},
+ {username:"teacher",password:"teacher123"},
+ {username:"student",password:"student123"},{username:"studentsssssss",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"student",password:"student123"},{username:"students",password:"student123"},
+ {username:"parent",password:"parent123"}
+];
+
+function login(){
+ let u=document.getElementById("username").value;
+ let p=document.getElementById("password").value;
+
+ let found=users.find(x=>x.username===u && x.password===p);
+
+ if(found){
+  document.getElementById("loginPage").style.display="none";
+  document.getElementById("system").style.display="block";
+  showPage("dashboard");
+ }else{
+  document.getElementById("loginMsg").innerText="Invalid Username or Password!";
+ }
+}
+
+function logout(){
+ document.getElementById("system").style.display="none";
+ document.getElementById("loginPage").style.display="block";
+ document.getElementById("password").value="";
+}
+
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+}
+
+function addStudent(){
+ let name=sname.value, fatherName=father.value, cls=sclass.value, r=roll.value;
+ if(!name || !cls){alert("Enter required details");return;}
+ studentList.innerHTML+=`<tr><td>${name}</td><td>${fatherName}</td><td>${cls}</td><td>${r}</td></tr>`;
+ sname.value=father.value=sclass.value=roll.value=mobile.value="";
+ studentCount.innerText=studentList.rows.length;
+ reportStudents.innerText=studentCount.innerText;
+}
+
+function addTeacher(){
+ if(!tname.value)return;
+ teacherList.innerHTML+=`<tr><td>${tname.value}</td><td>${tsubject.value}</td><td>${tphone.value}</td></tr>`;
+ tname.value=tsubject.value=tphone.value="";
+ teacherCount.innerText=teacherList.rows.length;
+ reportTeachers.innerText=teacherCount.innerText;
+}
+
+function addAttendance(){
+ if(!attname.value)return;
+ attendanceList.innerHTML+=`<tr><td>${attname.value}</td><td>${attstatus.value}</td></tr>`;
+ attname.value="";
+}
+
+function addFee(){
+ if(!feename.value || !feeamount.value)return;
+ feeList.innerHTML+=`<tr><td>${feename.value}</td><td>₹${feeamount.value}</td><td>${feetype.value}</td></tr>`;
+ feename.value=feeamount.value="";
+}
+
+function addResult(){
+ if(!examname.value)return;
+ resultList.innerHTML+=`<tr><td>${examname.value}</td><td>${examclass.value}</td><td>${exammarks.value}</td><td>${totalmarks.value}</td></tr>`;
+ examname.value=examclass.value=exammarks.value=totalmarks.value="";
+}
+
+function generateAdmit(){
+ admitOutput.innerHTML=`
+ <div style="text-align:center;border:2px solid #123b65;padding:20px">
+ <h2>ST. MARY'S SENIOR SECONDARY SCHOOL</h2>
+ <p>Ramzanpur, Begusarai, Bihar</p>
+ <h3>ADMIT CARD</h3><hr>
+ <p><b>Student Name:</b> ${adname.value}</p>
+ <p><b>Father Name:</b> ${adfather.value}</p>
+ <p><b>Class:</b> ${adclass.value}</p>
+ <p><b>Roll Number:</b> ${adroll.value}</p>
+ <p><b>Examination:</b> ${adexam.value}</p>
+ <p><b>Exam Date:</b> ${addate.value}</p>
+ <br><br><p>Student Signature __________</p>
+ <p>Principal Signature __________</p>
+ </div>`;
+}
+
+function generateCertificate(){
+ certificateOutput.innerHTML=`
+ <div style="text-align:center;border:3px double #123b65;padding:30px">
+ <h2>ST. MARY'S SENIOR SECONDARY SCHOOL</h2>
+ <p>Ramzanpur, Begusarai, Bihar</p>
+ <h1>${ctype.value}</h1>
+ <hr>
+ <p>This is to certify that <b>${cname.value}</b>,</p>
+ <p>Son/Daughter of <b>${cfather.value}</b>,</p>
+ <p>is a student of Class <b>${cclass.value}</b>.</p>
+ <br><br><p>Principal Signature __________</p>
+ </div>`;
+}
+
+function addTimetable(){
+ if(!day.value)return;
+ timetableList.innerHTML+=`<tr><td>${day.value}</td><td>${period.value}</td><td>${subject.value}</td><td>${time.value}</td></tr>`;
+ day.value=period.value=subject.value=time.value="";
+}
+
+function addNotice(){
+ if(!noticeText.value)return;
+ noticeList.innerHTML+=`<p>📢 ${noticeText.value}</p>`;
+ noticeText.value="";
+}
+
+function sendWhatsApp(){
+ let number=waNumber.value.replace(/\D/g,"");
+ let message=encodeURIComponent(waMessage.value);
+ if(!number || !message){alert("Enter number and message");return;}
+ window.open("https://wa.me/"+number+"?text="+message,"_blank");
+}
+
+function printSection(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("printing"));
+ document.getElementById(id).closest(".page").classList.add("printing");
+ window.print();
+ document.getElementById(id).closest(".page").classList.remove("printing");
+}
+
+</script>
+<style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 18px; background: #e9edf2; font-family: Arial, sans-serif; color: #111; }
+    .toolbar {
+      max-width: 850px; margin: 0 auto 16px; padding: 14px;
+      background: #fff; border-radius: 8px; box-shadow: 0 2px 10px #0001;
+      display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+    }
+    .toolbar button {
+      border: 0; border-radius: 5px; padding: 10px 16px; cursor: pointer;
+      background: #145da0; color: #fff; font-weight: 600;
+    }
+    .toolbar button.secondary { background: #4b5563; }
+    .toolbar .hint { color: #555; font-size: 12px; flex-basis: 100%; }
+    .paper {
+      width: 210mm; min-height: 297mm; margin: 0 auto; background: white;
+      border: 2px solid #222; outline: 1px solid #777; outline-offset: -5px;
+      padding: 5mm; position: relative;
+    }
+    .school-header {
+      min-height: 31mm; border-bottom: 2px solid #222; display: flex;
+      align-items: center; gap: 8px; padding: 1mm 2mm 4mm;
+    }
+    .school-logo { width: 27mm; height: 27mm; object-fit: contain; flex: 0 0 auto; }
+    .school-info { text-align: center; flex: 1; }
+    .school-info h1 {
+      margin: 0 0 3px; font-family: Georgia, serif; font-size: 19pt;
+      font-weight: 700; text-shadow: 1px 1px 2px #999; white-space: nowrap;
+    }
+    .school-info .address { font-size: 10.5pt; font-weight: bold; }
+    .school-info .contact { font-size: 10.5pt; margin-top: 3px; }
+    .school-info a { color: #145da0; text-decoration: underline; font-weight: bold; }
+    .date-row { text-align: right; margin: 9mm 2mm 8mm; font-size: 12pt; }
+    .details { text-align: center; font-size: 13pt; line-height: 1.8; }
+    .details .certificate-title { font-size: 19pt; font-weight: 500; line-height: 1.35; }
+    .details .to-whom { font-size: 12pt; margin-top: 2mm; }
+    .body-text {
+      margin: 15mm 2mm 0; font-size: 15pt; line-height: 1.55;
+      text-align: justify; overflow-wrap: break-word;
+    }
+    .body-text p { margin: 0 0 4mm; text-indent: 5mm; }
+    .footer {
+      position: absolute; left: 5mm; right: 5mm; bottom: 23mm;
+      min-height: 28mm; font-size: 11pt;
+    }
+    .seal { position: absolute; left: 0; bottom: 18mm; }
+    .principal { position: absolute; right: 3mm; bottom: 11mm; }
+    .issue-date { position: absolute; left: 0; bottom: 0; }
+    [contenteditable="true"] { outline: none; }
+    [contenteditable="true"]:focus { background: #fff8d9; }
+    @page { size: A4 portrait; margin: 0; }
+    @media print {
+      body { padding: 0; background: #fff; }
+      .toolbar { display: none !important; }
+      .paper { margin: 0; border: 2px solid #222; outline: 1px solid #777; }
+      [contenteditable="true"]:focus { background: transparent; }
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+    @media screen and (max-width: 850px) {
+      .paper { transform-origin: top left; width: 210mm; }
+      body { overflow-x: auto; }
+    }
+	<footer>hello world</footer>
+  <h1>sujeet kumar</h1>
+</body>
+</html>
